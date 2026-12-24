@@ -245,9 +245,9 @@ const ANGKA=[
  [20,"",["tim ekspedisi terhubung lewat koordinasi eksternal","expedition teams connected through external relations"]],
  [130,"+",["anggota terlibat dalam program yang saya pimpin","members involved in programmes I led"]]
 ];
-// Denah yang tersusun saat halaman digulir: [gambar, judul, penjelasan]. denah-dasar.webp adalah garis denah di bawah lapisan jalan, air, dan drainase. Warna legenda diambil dari Karya, Bumi Kaharsa.
+// Denah yang tersusun saat halaman digulir: [gambar, judul, penjelasan]. denah-garis.webp adalah garis denah di bawah lapisan jalan, air, dan drainase. Warna legenda diambil dari Karya, Bumi Kaharsa.
 const LAPIS=[
- ["denah-tapak.webp",["Tapak","Site"],["Tiga tipe rumah mengelilingi ruang terbuka hijau pusat. Sekolah, masjid, dan balai warga ditempatkan di tepinya.","Three house types surround a central green. The school, mosque and community halls sit along its edge."]],
+ ["denah-kawasan.webp",["Tapak","Site"],["Tiga tipe rumah mengelilingi ruang terbuka hijau pusat. Sekolah, masjid, dan balai warga ditempatkan di tepinya.","Three house types surround a central green. The school, mosque and community halls sit along its edge."]],
  ["denah-jalan.webp",["Jalan","Roads"],["Tiga hierarki jalan. Jalan utama melintasi kawasan dan mengitari ruang hijau pusat.","Three road hierarchies. The main road crosses the site and loops around the central green."]],
  ["denah-air.webp",["Air bersih","Clean water"],["Jaringan primer mengikuti jalan utama, lalu bercabang ke jaringan sekunder dan sambungan ke rumah.","Primary pipes follow the main road, then branch into secondary lines and house connections."]],
  ["denah-drainase.webp",["Drainase","Drainage"],["Saluran drainase mengikuti tepi jalan di seluruh kawasan.","Drainage channels follow the road edges across the whole site."]]

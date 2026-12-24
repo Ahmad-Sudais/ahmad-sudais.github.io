@@ -192,7 +192,7 @@ footer ul{list-style:none}footer li{display:flex;flex-wrap:wrap;gap:4px 18px;ali
 <footer id="kontak"><div><h2 data-t="contact"></h2><p class="serif" data-t="contactLead"></p></div>
 <ul><li><a href="mailto:ahmadsudais2702@gmail.com">ahmadsudais2702@gmail.com</a><button id="copy" aria-live="polite"></button></li><li><a href="https://www.linkedin.com/in/ahmadsudais">linkedin.com/in/ahmadsudais</a></li></ul></footer>
 
-<script src="kontur.js"></script><script src="data.js"></script>
+<script src="kontur.js"></script><script src="data.js?v=3"></script>
 <script>{
 const $=i=>document.getElementById(i);let L=0;
 try{L=+localStorage.getItem('lang')||0}catch{}
@@ -251,7 +251,7 @@ function draw(){
  $('nums').innerHTML=ANGKA.map(x=>`<div><b data-n="${x[0]}" data-s="${x[1]}">${x[0]+x[1]}</b><p>${t(x[2])}</p></div>`).join('');
  const lay=S.find(s=>s.id==='karya').items[0].layers;
  // satu denah dasar dipakai bersama; jalan, air, dan drainase hanya lapisan warna di atasnya
- if(!$('denah').firstChild)$('denah').innerHTML=[LAPIS[0][0],'denah-dasar.webp',...LAPIS.slice(1).map(x=>x[0])].map((s,i)=>{const g=`<img src="${s}" alt="" fetchpriority="low" decoding="async" width="1100" height="1288"${i>1?' class="ov"':''}>`;return i===1?`<div class="dasar">${g}</div>`:g}).join('');
+ if(!$('denah').firstChild)$('denah').innerHTML=[LAPIS[0][0],'denah-garis.webp',...LAPIS.slice(1).map(x=>x[0])].map((s,i)=>{const g=`<img src="${s}" alt="" fetchpriority="low" decoding="async" width="1100" height="1288"${i>1?' class="ov"':''}>`;return i===1?`<div class="dasar">${g}</div>`:g}).join('');
  $('denah').setAttribute('aria-label',t(T.lapis));susun();
  $('langkah').innerHTML=LAPIS.map((x,i)=>`<div${i===lapis?' class="on"':''}><h3>${t(x[1])}</h3><p>${t(x[2])}</p><p class="lg">${legend(lay[i])}</p>${i===LAPIS.length-1?`<a href="#karya" data-go="karya0">${t(T.lapisGo)}</a>`:''}</div>`).join('');
  [...$('langkah').children].forEach(e=>tiba.observe(e));
