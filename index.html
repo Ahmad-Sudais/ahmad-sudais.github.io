@@ -79,15 +79,15 @@ nav a{font:400 18px Baskervville,Georgia,serif;letter-spacing:.1em;text-transfor
 .lap{background:#f5f1e6;color:#2b2a27;--c1:#625e55;padding:clamp(56px,8vw,120px) var(--g) 0}
 .lap h2{font-size:clamp(22px,2.6vw,36px);letter-spacing:.12em}.lap>p{margin-top:14px;color:var(--c1);max-width:56ch}
 .lapg{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(24px,6vw,100px);align-items:start}
-.denah{position:sticky;top:72px;height:calc(100svh - 72px);padding:28px 0;mix-blend-mode:multiply}
-.denah img{position:absolute;inset:28px 0;width:100%;height:calc(100% - 56px);object-fit:contain;background:#fff;clip-path:inset(0 0 100% 0);transition:clip-path 1.3s cubic-bezier(.6,0,.2,1)}.denah img.on{clip-path:inset(0)}
+.denah{position:sticky;top:72px;height:calc(100svh - 72px);padding:28px 0}
+.denah img{position:absolute;inset:28px 0;width:100%;height:calc(100% - 56px);object-fit:contain;clip-path:inset(0 0 100% 0);will-change:clip-path;transition:clip-path .9s cubic-bezier(.5,0,.2,1)}.denah img.on{clip-path:inset(0)}.denah .ov:not(.on){opacity:0;transition:opacity .3s,clip-path 0s .3s}
 .langkah>div{min-height:86svh;display:grid;align-content:center;gap:14px;transition:opacity .6s}.langkah>div:not(.on){opacity:.32}
 .langkah h3{font-size:clamp(20px,2vw,28px);letter-spacing:.1em}.langkah p{font-size:17px;max-width:38ch}.langkah .lg{display:grid;gap:8px;font-size:15px;color:var(--c1)}
 .langkah .lg span::before{content:"";display:inline-block;width:28px;height:5px;margin-right:12px;vertical-align:middle;background:var(--c);transform-origin:0 50%;transition:transform .9s .5s cubic-bezier(.2,.7,.2,1)}.langkah>div:not(.on) .lg span::before{transform:scaleX(0)}
 .langkah a{justify-self:start;min-height:44px;display:inline-flex;align-items:center;color:#223654;font-weight:500;text-underline-offset:6px;text-decoration-thickness:1px}
-@media(max-width:820px){.lapg{grid-template-columns:minmax(0,1fr);gap:0}.denah{height:54svh;padding:12px 0;z-index:1;background:#fff;mix-blend-mode:normal}.denah img{inset:12px 0;height:calc(100% - 24px)}.lap{background:#fff}.langkah>div{min-height:46svh;align-content:start;padding-top:28px}}
+@media(max-width:820px){.lapg{grid-template-columns:minmax(0,1fr);gap:0}.denah{height:54svh;padding:12px 0;z-index:1;background:#f5f1e6}.denah img{inset:12px 0;height:calc(100% - 24px)}.langkah>div{min-height:46svh;align-content:start;padding-top:28px}}
 </style>
-<section class="lap"><h2 data-t="lapis"></h2><p data-t="lapisP"></p><div class="lapg"><div class="denah" id="denah"></div><div class="langkah" id="langkah"></div></div></section>
+<section class="lap"><h2 data-t="lapis"></h2><p data-t="lapisP"></p><div class="lapg"><div class="denah" id="denah" role="img"></div><div class="langkah" id="langkah"></div></div></section>
 
 <style>
 .gal{padding-top:clamp(40px,5vw,72px)}
@@ -209,7 +209,7 @@ const link=x=>`<a href="#${x[0]}" data-go="${x[0]+x[1]}">${t(x[2])}</a>`;
 const item=(s,i,n)=>`<details data-k="${s.id+n}"${opened.has(s.id+n)?' open':''}><summary><div><h2>${t(i.t)}</h2>${who(i)?`<p class="r">${who(i)}</p>`:''}</div><span class="k">${i.k.map(t).join(', ')}</span><span class="w">${i.w?t(i.w):''}</span><i aria-hidden="true"></i></summary><div class="d">${i.layers?plan(i.layers):''}${i.sheets?`<div class="sheets">${i.sheets.map(x=>`<button data-src="${x[0]}.webp" data-w="2400px"><img src="${x[0]}-kecil.webp" width="1100" height="763" loading="lazy" alt="">${t(x[1])}</button>`).join('')}</div>`:''}${i.m?dl(i.m):''}<div>${i.p?`<p class="serif">${t(i.p)}</p>`:''}${i.o?`<ul${i.cols?' class="two"':''}>${i.o.map(o=>`<li>${t(o)}</li>`).join('')}</ul>`:''}${i.certs?certs(i.certs):''}${i.go?`<p class="go">${t(T.proof)}:&emsp;${i.go.map(link).join('')}</p>`:''}</div>${i.steps?`<ol class="steps">${i.steps.map(s=>`<li><b>${s[0]}</b><h3>${t(s[1])}</h3>${s.slice(2).map(f=>`<p>${t(f)}</p>`).join('')}</li>`).join('')}</ol>`:''}${i.progs?`<div class="progs">${i.progs.map(prog).join('')}</div>`:''}</div></details>`;
 // slide: kartu tengah tampil JEDA milidetik, lalu berganti ke kartu berikutnya
 const JEDA=5000,R=$('rail'),N=SLIDES.length;let now=0,jump='';const run=!matchMedia('(prefers-reduced-motion:reduce)').matches;let seen=false,over=false,timer,grab=null;
-function rail(){R.innerHTML=SLIDES.map((s,i)=>`<figure><div class="ph"${s.c?` style="background:${s.c}"`:''}>${s.img?`<img src="${s.img}" alt="${t(s.t)}" draggable="false">`:map(s.v)}</div><figcaption><h3>${t(s.t)}</h3><p>${t(s.p)}</p><a href="#${s.at[0]}" data-at="${i}" draggable="false" style="--c:${S.find(x=>x.id===s.at[0]).c}" aria-label="${t(T.inn)} ${t(S.find(x=>x.id===s.at[0]).t)}">${t(S.find(x=>x.id===s.at[0]).t)}<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1.5 7h11M8 2.5 12.5 7 8 11.5"/></svg></a></figcaption></figure>`).join('');
+function rail(){R.innerHTML=SLIDES.map((s,i)=>`<figure><div class="ph"${s.c?` style="background:${s.c}"`:''}>${s.img?`<img src="${s.img}" alt="${t(s.t)}" draggable="false" fetchpriority="low" decoding="async">`:map(s.v)}</div><figcaption><h3>${t(s.t)}</h3><p>${t(s.p)}</p><a href="#${s.at[0]}" data-at="${i}" draggable="false" style="--c:${S.find(x=>x.id===s.at[0]).c}" aria-label="${t(T.inn)} ${t(S.find(x=>x.id===s.at[0]).t)}">${t(S.find(x=>x.id===s.at[0]).t)}<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1.5 7h11M8 2.5 12.5 7 8 11.5"/></svg></a></figcaption></figure>`).join('');
  R.setAttribute('aria-label',t(T.gal));$('gp').setAttribute('aria-label',t(T.prev));$('gn').setAttribute('aria-label',t(T.nxt));$('dots').innerHTML=SLIDES.map((s,i)=>`<button data-i="${i}" aria-label="${i+1}. ${t(s.t)}"></button>`).join('');place()}
 $('dots').onclick=e=>{const b=e.target.closest('button');if(b){now=+b.dataset.i;place()}};
 const off=i=>((i-now+N+(N>>1))%N)-(N>>1);
@@ -228,7 +228,8 @@ R.onpointercancel=()=>{grab=null};
 const eye=new IntersectionObserver(e=>{seen=e[0].isIntersecting;wait()},{threshold:.35});eye.observe(R);
 // denah: langkah yang melewati tengah layar menentukan lapisan yang tampil
 let lapis=0;
-const tiba=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const L1=[...$('langkah').children],k=L1.indexOf(e.target);if(k<0)return;lapis=k;L1.forEach((x,i)=>x.classList.toggle('on',i===k));[...$('denah').children].forEach((x,i)=>x.classList.toggle('on',i<=k))}),{rootMargin:matchMedia('(max-width:820px)').matches?'-68% 0px -31% 0px':'-50% 0px -49% 0px'});
+function susun(){[...$('denah').children].forEach((x,i)=>x.classList.toggle('on',i===0||(i===1?lapis>0:i-1===lapis)))}
+const tiba=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const L1=[...$('langkah').children],k=L1.indexOf(e.target);if(k<0)return;lapis=k;L1.forEach((x,i)=>x.classList.toggle('on',i===k));susun()}),{rootMargin:matchMedia('(max-width:820px)').matches?'-68% 0px -31% 0px':'-50% 0px -49% 0px'});
 // masuk perlahan saat digulir; isi tetap tampil bila gerak dimatikan
 const masuk=new IntersectionObserver(es=>es.filter(e=>e.isIntersecting).forEach((e,j)=>{const x=e.target;masuk.unobserve(x);x.style.setProperty('--i',(x.closest('#tiles')?0:j*.09)+'s');x.classList.add('in');x.querySelectorAll('[data-n]').forEach(hitung);setTimeout(()=>x.classList.remove('rv','in'),2600)}),{rootMargin:'0px 0px -8% 0px'});
 function muncul(q){if(!run)return;document.querySelectorAll(q).forEach(x=>{x.classList.add('rv');masuk.observe(x)})}
@@ -245,7 +246,9 @@ function draw(){
  $('paths').innerHTML=PATHS.map(x=>`<div><h3>${t(x.t)}</h3><p>${t(x.p)}</p><ul>${x.l.map(l=>`<li>${link(l)}</li>`).join('')}</ul></div>`).join('');
  $('nums').innerHTML=ANGKA.map(x=>`<div><b data-n="${x[0]}" data-s="${x[1]}">${x[0]+x[1]}</b><p>${t(x[2])}</p></div>`).join('');
  const lay=S.find(s=>s.id==='karya').items[0].layers;
- $('denah').innerHTML=LAPIS.map((x,i)=>`<img src="${x[0]}" alt="${t(x[1])}" loading="lazy" width="1200" height="1412"${i<=lapis?' class="on"':''}>`).join('');
+ // satu denah dasar dipakai bersama; jalan, air, dan drainase hanya lapisan warna di atasnya
+ if(!$('denah').firstChild)$('denah').innerHTML=[LAPIS[0][0],'denah-dasar.webp',...LAPIS.slice(1).map(x=>x[0])].map((s,i)=>`<img src="${s}" alt="" fetchpriority="low" decoding="async" width="1100" height="1288"${i>1?' class="ov"':''}>`).join('');
+ $('denah').setAttribute('aria-label',t(T.lapis));susun();
  $('langkah').innerHTML=LAPIS.map((x,i)=>`<div${i===lapis?' class="on"':''}><h3>${t(x[1])}</h3><p>${t(x[2])}</p><p class="lg">${legend(lay[i])}</p>${i===LAPIS.length-1?`<a href="#karya" data-go="karya0">${t(T.lapisGo)}</a>`:''}</div>`).join('');
  [...$('langkah').children].forEach(e=>tiba.observe(e));
  rail();$('home').hidden=!!s;$('detail').hidden=!s;
